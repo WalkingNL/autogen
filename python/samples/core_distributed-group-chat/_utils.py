@@ -5,8 +5,7 @@ from typing import Any, Iterable, Type
 import yaml
 from _types import AppConfig
 from autogen_core import MessageSerializer, try_get_known_serializers_for_type
-from autogen_ext.models.openai.config import AzureOpenAIClientConfiguration
-from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from autogen_ext.models.openai.config import OpenAIClientConfiguration
 
 
 def load_config(file_path: str = os.path.join(os.path.dirname(__file__), "config.yaml")) -> AppConfig:
@@ -18,13 +17,7 @@ def load_config(file_path: str = os.path.join(os.path.dirname(__file__), "config
         app_config = AppConfig(**config_data)
     # This was required as it couldn't automatically instantiate AzureOpenAIClientConfiguration
 
-    aad_params = {}
-    if len(model_client.get("api_key", "")) == 0:
-        aad_params["azure_ad_token_provider"] = get_bearer_token_provider(
-            DefaultAzureCredential(), "https://cognitiveservices.azure.com/.default"
-        )
-
-    app_config.client_config = AzureOpenAIClientConfiguration(**model_client, **aad_params)  # type: ignore[typeddict-item]
+    app_config.client_config = OpenAIClientConfiguration(**model_client)  # type: ignore[typeddict-item]
     return app_config
 
 

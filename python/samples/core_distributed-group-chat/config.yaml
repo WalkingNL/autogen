@@ -1,5 +1,5 @@
 host:
-  hostname: "localhost"
+  hostname: "192.168.0.52"
   port: 50060
 
 group_chat_manager:
@@ -23,11 +23,9 @@ ui_agent:
     max: 0.1
 
 client_config:
-  model: "gpt-4o"
-  azure_endpoint: "https://{your-custom-endpoint}.openai.azure.com"
-  azure_deployment: "{your-azure-deployment}"
-  api_version: "2024-08-01-preview"
-  api_key: ""
+  model: "deepseek-reasoner"
+  base_url: "https://api.deepseek.com/v1"
+  api_key: "sk-xxxxxxxxxxxxxxxxxxxxxxxxx"
   model_capabilities:
     vision: True
     function_calling: True

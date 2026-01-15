@@ -1,6 +1,6 @@
 # Distributed Group Chat
 
-This example runs a gRPC server using [GrpcWorkerAgentRuntimeHost](../../src/autogen_core/application/_worker_runtime_host.py) and instantiates three distributed runtimes using [GrpcWorkerAgentRuntime](../../src/autogen_core/application/_worker_runtime.py). These runtimes connect to the gRPC server as hosts and facilitate a round-robin distributed group chat. This example leverages the [Azure OpenAI Service](https://azure.microsoft.com/en-us/products/ai-services/openai-service) to implement writer and editor LLM agents. Agents are instructed to provide concise answers, as the primary goal of this example is to showcase the distributed runtime rather than the quality of agent responses.
+This example runs a gRPC server using [GrpcWorkerAgentRuntimeHost](../../src/autogen_core/application/_worker_runtime_host.py) and instantiates three distributed runtimes using [GrpcWorkerAgentRuntime](../../src/autogen_core/application/_worker_runtime.py). These runtimes connect to the gRPC server as hosts and facilitate a round-robin distributed group chat. This example uses an OpenAI-compatible provider (for example, DeepSeek) to implement writer and editor LLM agents. Agents are instructed to provide concise answers, as the primary goal of this example is to showcase the distributed runtime rather than the quality of agent responses.
 
 ## Setup
 
@@ -10,16 +10,16 @@ This example runs a gRPC server using [GrpcWorkerAgentRuntimeHost](../../src/aut
 2. Install dependencies.
 
 ```bash
-pip install "autogen-ext[openai,azure,chainlit,rich]" "pyyaml"
+pip install "autogen-ext[openai,chainlit,rich]" "pyyaml"
 ```
 
 ### General Configuration
 
-In the `config.yaml` file, you can configure the `client_config` section to connect the code to the Azure OpenAI Service.
+In the `config.yaml` file, you can configure the `client_config` section to connect the code to your OpenAI-compatible endpoint (for example, DeepSeek).
 
 ### Authentication
 
-The recommended method for authentication is through Azure Active Directory (AAD), as explained in [Model Clients - Azure AI](https://microsoft.github.io/autogen/dev/user-guide/core-user-guide/framework/model-clients.html#azure-openai). This example works with both the AAD approach (recommended) and by providing the `api_key` in the `config.yaml` file.
+Provide the `api_key` in the `config.yaml` file.
 
 ## Run
 
